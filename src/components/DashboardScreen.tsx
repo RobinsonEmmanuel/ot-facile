@@ -110,7 +110,7 @@ export default function DashboardScreen({
 
     const targetX = action === 'validate' ? FLY_OUT_X : -FLY_OUT_X;
     await animate(dragX, targetX, {
-      duration: 0.32,
+      duration: 0.45,
       ease: [0.32, 0.72, 0, 1],
     });
 
@@ -140,7 +140,7 @@ export default function DashboardScreen({
     ) {
       completeSwipe(activeAlert.id, 'reject');
     } else {
-      animate(dragX, 0, { type: 'spring', stiffness: 500, damping: 32 });
+      animate(dragX, 0, { type: 'spring', stiffness: 360, damping: 34 });
     }
   };
 
@@ -486,13 +486,13 @@ export default function DashboardScreen({
                     dragConstraints={{ left: 0, right: 0 }}
                     dragElastic={0.85}
                     dragMomentum={false}
-                    dragTransition={{ bounceStiffness: 300, bounceDamping: 28 }}
+                    dragTransition={{ bounceStiffness: 220, bounceDamping: 32 }}
                     style={{ x: dragX, rotate, opacity: cardOpacity }}
                     onDragEnd={handleDragEnd}
                     initial={{ opacity: 0, scale: 0.92, y: 20 }}
                     animate={{ opacity: 1, scale: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.88, transition: { duration: 0.15 } }}
-                    transition={{ type: 'spring', stiffness: 380, damping: 28 }}
+                    exit={{ opacity: 0, scale: 0.88, transition: { duration: 0.22 } }}
+                    transition={{ type: 'spring', stiffness: 300, damping: 30 }}
                     whileDrag={{ scale: 1.02, cursor: 'grabbing' }}
                     className="swipe-card absolute inset-0 bg-white text-[#1b1b1f] rounded-[28px] p-4 shadow-2xl overflow-hidden flex flex-col card-shadow border border-[#e8e8ec] touch-none cursor-grab active:cursor-grabbing select-none z-10"
                   >

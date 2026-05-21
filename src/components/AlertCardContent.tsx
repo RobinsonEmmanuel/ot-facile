@@ -144,7 +144,7 @@ export default function AlertCardContent({
             type="button"
             onPointerDown={onPointerDownCapture}
             onClick={onComplete}
-            className="py-2.5 px-3 bg-white hover:bg-zinc-50 active:scale-95 transition-all text-[#020441] font-bold text-xs rounded-2xl flex items-center justify-center gap-2 cursor-pointer border border-zinc-300 shadow-sm"
+            className="py-2.5 px-3 bg-white hover:bg-zinc-200 active:scale-95 transition-all text-[#020441] font-bold text-xs rounded-2xl flex items-center justify-center gap-2 cursor-pointer border border-zinc-300 hover:border-zinc-400 shadow-sm"
           >
             <span className="material-symbols-outlined text-sm font-bold">add</span>
             <span>COMPLÉTER</span>
@@ -154,7 +154,7 @@ export default function AlertCardContent({
             type="button"
             onPointerDown={onPointerDownCapture}
             onClick={onEdit}
-            className="py-2.5 px-3 bg-white hover:bg-zinc-50 active:scale-95 transition-all text-[#020441] font-bold text-xs rounded-2xl flex items-center justify-center gap-2 cursor-pointer border border-zinc-300 shadow-sm"
+            className="py-2.5 px-3 bg-white hover:bg-zinc-200 active:scale-95 transition-all text-[#020441] font-bold text-xs rounded-2xl flex items-center justify-center gap-2 cursor-pointer border border-zinc-300 hover:border-zinc-400 shadow-sm"
           >
             <span className="material-symbols-outlined text-sm">edit</span>
             <span>MODIFIER</span>
