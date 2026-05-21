@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-primary: #020441;
+  --color-brand-primary-container: #191e55;
+  --color-brand-secondary: #f7941d;
+  --color-brand-secondary-hover: #e08316;
+  --color-brand-secondary-container: #fe9d31;
+  --color-brand-ocean-blue: #319BC3;
+  --color-brand-surface-light: #F8F9FA;
+  --color-brand-surface-container: #f0edf2;
+  --color-brand-surface-container-low: #f6f2f8;
+  --color-brand-surface: #fcf8fe;
+  --color-brand-outline: #777680;
+  --color-brand-outline-variant: #c7c5d1;
+  --color-brand-error: #ba1a1a;
+  --color-brand-error-container: #ffdad6;
+  --color-brand-on-surface-variant: #46464f;
+  --color-brand-on-surface: #1b1b1f;
+
+  --font-sans: "Roboto Flex", "Inter", system-ui, sans-serif;
+  --font-display: "Raleway", system-ui, sans-serif;
+}
+
+/* Material symbols configuration */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  display: inline-block;
+  vertical-align: middle;
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  text-transform: none;
+  letter-spacing: normal;
+  word-wrap: normal;
+  white-space: nowrap;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+}
+
+.material-symbols-outlined.fill-active {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Custom Glassmorphism styles */
+.brand-gradient {
+  background: linear-gradient(135deg, #020441 0%, #191e55 100%);
+}
+
+.glass-input {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.glass-btn {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.glass-btn:active {
+  transform: scale(0.97);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Hide scrollbars but keep functional */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+/* Base custom styles to ensure fluid height */
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+/* Swipe card deck elements */
+.card-shadow {
+  box-shadow: 0 10px 30px -5px rgba(2, 4, 65, 0.15), 0 4px 12px -2px rgba(2, 4, 65, 0.08);
+}
+
+.swipe-deck {
+  touch-action: pan-y;
+  perspective: 1200px;
+}
+
+.swipe-card {
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+.swipe-stamp {
+  pointer-events: none;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}

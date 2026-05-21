@@ -1,0 +1,6 @@
+{
+  "name": "OT Facile",
+  "description": "Actualisez vos données touristiques en 1 clic – Application professionnelle pour l'Office de Tourisme.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
