@@ -313,16 +313,10 @@ export default function DashboardScreen({
         )}
       </AnimatePresence>
 
-      {/* Top Header App Bar */}
-      <header
-        className={`relative px-5 py-4 flex items-center justify-between border-b z-30 transition-colors duration-300 ${
-          isLightTab
-            ? 'bg-white border-[#e8e8ec]'
-            : 'border-white/10 bg-[#0d0f36]/90 backdrop-blur-md'
-        }`}
-      >
+      {/* Top Header App Bar — bleu sur toutes les pages */}
+      <header className="relative px-5 py-4 flex items-center justify-between border-b border-white/10 bg-[#0d0f36]/90 backdrop-blur-md z-30">
         <img
-          src={isLightTab ? '/logo-ot-facile-dark.png' : '/logo-ot-facile.png'}
+          src="/logo-ot-facile.png"
           alt="OT facile"
           className="h-8 w-auto object-contain select-none"
         />
@@ -860,23 +854,13 @@ export default function DashboardScreen({
 
       </main>
 
-      {/* Styled Fixed Bottom Navigation Bar (Matching design in index_2.png) */}
-      <nav
-        className={`fixed bottom-0 left-0 right-0 border-t px-5 py-3 flex justify-between items-center z-40 max-w-lg mx-auto transition-colors duration-300 ${
-          isLightTab ? 'bg-white border-[#e8e8ec]' : 'bg-[#070821] border-white/10'
-        }`}
-      >
+      {/* Barre de navigation — bleu sur toutes les pages */}
+      <nav className="fixed bottom-0 left-0 right-0 bg-[#070821] border-t border-white/10 px-5 py-3 flex justify-between items-center z-40 max-w-lg mx-auto">
         <button
           id="tab-nav-dashboard"
           onClick={() => setActiveTab('dashboard')}
           className={`flex flex-col items-center justify-center gap-1 flex-1 cursor-pointer transition-colors max-w-20 ${
-            activeTab === 'dashboard'
-              ? isLightTab
-                ? 'text-[#020441]'
-                : 'text-white'
-              : isLightTab
-              ? 'text-[#777680] hover:text-[#020441]'
-              : 'text-white/40 hover:text-white/70'
+            activeTab === 'dashboard' ? 'text-white' : 'text-white/40 hover:text-white/70'
           }`}
         >
           <span className="material-symbols-outlined text-lg">style</span>
@@ -898,11 +882,7 @@ export default function DashboardScreen({
               <span className="text-[9px] font-sans">Mises à jour</span>
             </div>
           ) : (
-            <div
-              className={`flex flex-col items-center justify-center gap-1 ${
-                isLightTab ? 'text-[#777680] hover:text-[#020441]' : 'text-white/40 hover:text-white/70'
-              }`}
-            >
+            <div className="flex flex-col items-center justify-center gap-1 text-white/40 hover:text-white/70">
               <span className="material-symbols-outlined text-lg">sync_alt</span>
               <span className="text-[10px] font-sans">Mises à jour</span>
             </div>
@@ -913,13 +893,7 @@ export default function DashboardScreen({
           id="tab-nav-contact"
           onClick={() => setActiveTab('contact')}
           className={`flex flex-col items-center justify-center gap-1 flex-1 cursor-pointer transition-colors max-w-20 ${
-            activeTab === 'contact'
-              ? isLightTab
-                ? 'text-[#020441]'
-                : 'text-white'
-              : isLightTab
-              ? 'text-[#777680] hover:text-[#020441]'
-              : 'text-white/40 hover:text-white/70'
+            activeTab === 'contact' ? 'text-white' : 'text-white/40 hover:text-white/70'
           }`}
         >
           <span className="material-symbols-outlined text-lg">support_agent</span>
@@ -930,13 +904,7 @@ export default function DashboardScreen({
           id="tab-nav-profile"
           onClick={() => setActiveTab('profile')}
           className={`flex flex-col items-center justify-center gap-1 flex-1 cursor-pointer transition-colors max-w-20 ${
-            activeTab === 'profile'
-              ? isLightTab
-                ? 'text-[#020441]'
-                : 'text-white'
-              : isLightTab
-              ? 'text-[#777680] hover:text-[#020441]'
-              : 'text-white/40 hover:text-white/70'
+            activeTab === 'profile' ? 'text-white' : 'text-white/40 hover:text-white/70'
           }`}
         >
           <span className="material-symbols-outlined text-lg">person</span>
