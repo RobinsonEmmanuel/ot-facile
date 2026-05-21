@@ -283,8 +283,15 @@ export default function DashboardScreen({
     }
   };
 
+  const isLightTab =
+    activeTab === 'dashboard' || activeTab === 'contact' || activeTab === 'profile';
+
   return (
-    <div className="relative min-h-screen bg-[#0d0f36] text-white font-sans flex flex-col justify-between overflow-hidden">
+    <div
+      className={`relative min-h-screen font-sans flex flex-col justify-between overflow-hidden transition-colors duration-300 ${
+        isLightTab ? 'bg-[#f8f9fa] text-[#1b1b1f]' : 'bg-[#0d0f36] text-white'
+      }`}
+    >
       
       {/* Dynamic Toast Feedback Notification */}
       <AnimatePresence>
@@ -307,15 +314,21 @@ export default function DashboardScreen({
       </AnimatePresence>
 
       {/* Top Header App Bar */}
-      <header className="relative px-5 py-4 flex items-center justify-between border-b border-white/10 bg-[#0d0f36]/90 backdrop-blur-md z-30">
+      <header
+        className={`relative px-5 py-4 flex items-center justify-between border-b z-30 transition-colors duration-300 ${
+          isLightTab
+            ? 'bg-white border-[#e8e8ec]'
+            : 'border-white/10 bg-[#0d0f36]/90 backdrop-blur-md'
+        }`}
+      >
         <img
-          src="/logo-ot-facile.png"
+          src={isLightTab ? '/logo-ot-facile-dark.png' : '/logo-ot-facile.png'}
           alt="OT facile"
           className="h-8 w-auto object-contain select-none"
         />
 
         <span className="absolute left-1/2 -translate-x-1/2 font-display font-bold text-xl tracking-tight text-[#fe9d31] select-none pointer-events-none">
-          MuMA
+          MuMa
         </span>
 
         <button
@@ -342,84 +355,85 @@ export default function DashboardScreen({
             className="space-y-5"
           >
             <div>
-              <h2 className="font-display font-semibold text-2xl text-white">Tableau de Bord</h2>
-              <p className="text-white/60 text-xs">Suivi des actualisations en temps réel</p>
+              <h2 className="font-display font-semibold text-2xl text-[#020441]">Tableau de bord</h2>
+              <p className="text-[#777680] text-xs">Suivi des actualisations en temps réel</p>
             </div>
 
-            {/* Micro stats widgets */}
             <div className="grid grid-cols-2 gap-3">
-              <div className="bg-[#191e55]/60 border border-white/5 p-4 rounded-3xl">
+              <div className="bg-white border border-[#e8e8ec] p-4 rounded-3xl shadow-sm">
                 <span className="material-symbols-outlined text-[#fe9d31] text-2xl mb-2">sync_alt</span>
-                <p className="text-white/50 text-[11px] font-bold uppercase tracking-wider">Mises à jour en attente</p>
-                <p className="text-2xl font-bold mt-1 text-white">{pendingAlerts.length}</p>
+                <p className="text-[#777680] text-[11px] font-bold uppercase tracking-wider">Mises à jour en attente</p>
+                <p className="text-2xl font-bold mt-1 text-[#020441]">{pendingAlerts.length}</p>
               </div>
 
-              <div className="bg-[#191e45]/60 border border-white/5 p-4 rounded-3xl">
-                <span className="material-symbols-outlined text-emerald-400 text-2xl mb-2">task_alt</span>
-                <p className="text-white/50 text-[11px] font-bold uppercase tracking-wider">Alertes validées</p>
-                <p className="text-2xl font-bold mt-1 text-emerald-300">
+              <div className="bg-white border border-[#e8e8ec] p-4 rounded-3xl shadow-sm">
+                <span className="material-symbols-outlined text-emerald-600 text-2xl mb-2">task_alt</span>
+                <p className="text-[#777680] text-[11px] font-bold uppercase tracking-wider">Alertes validées</p>
+                <p className="text-2xl font-bold mt-1 text-emerald-700">
                   {alerts.filter(a => a.status === 'validated' || a.status === 'completed').length}
                 </p>
               </div>
             </div>
 
-            {/* Performance Circular Card */}
-            <div className="bg-[#191e55]/85 border border-[#bec2ff]/10 p-5 rounded-3xl space-y-4">
+            <div className="bg-white border border-[#e8e8ec] p-5 rounded-3xl space-y-4 shadow-sm">
               <div className="flex justify-between items-center">
                 <div>
-                  <h3 className="font-bold text-sm">Progression Mensuelle</h3>
-                  <p className="text-white/60 text-xs">Objectif : 100% traités</p>
+                  <h3 className="font-bold text-sm text-[#020441]">Progression mensuelle</h3>
+                  <p className="text-[#777680] text-xs">Objectif : 100% traités</p>
                 </div>
-                <span className="px-2 py-1 bg-emerald-500/20 text-emerald-300 rounded-lg text-xs font-bold font-mono">
+                <span className="px-2 py-1 bg-emerald-50 text-emerald-700 rounded-lg text-xs font-bold font-mono border border-emerald-200">
                   {Math.round((alerts.filter(a => a.status !== 'pending').length / (alerts.length || 1)) * 100)}%
                 </span>
               </div>
 
-              {/* Graphical representation slider */}
-              <div className="w-full bg-white/10 h-3.5 rounded-full overflow-hidden">
-                <div 
+              <div className="w-full bg-zinc-100 h-3.5 rounded-full overflow-hidden">
+                <div
                   className="bg-gradient-to-r from-[#f7941d] to-[#fe9d31] h-full rounded-full transition-all duration-500"
                   style={{ width: `${(alerts.filter(a => a.status !== 'pending').length / (alerts.length || 1)) * 100}%` }}
                 />
               </div>
 
-              <div className="grid grid-cols-3 text-center text-xs divide-x divide-white/10 pt-2 text-white/70">
+              <div className="grid grid-cols-3 text-center text-xs divide-x divide-[#e8e8ec] pt-2 text-[#46464f]">
                 <div>
-                  <p className="font-bold text-white text-md font-mono">{alerts.length}</p>
-                  <p className="text-[10px] text-white/50">Total Détectés</p>
+                  <p className="font-bold text-[#020441] text-md font-mono">{alerts.length}</p>
+                  <p className="text-[10px] text-[#777680]">Total détectés</p>
                 </div>
                 <div>
-                  <p className="font-bold text-emerald-300 text-md font-mono">
+                  <p className="font-bold text-emerald-700 text-md font-mono">
                     {alerts.filter(a => a.status === 'validated').length}
                   </p>
-                  <p className="text-[10px] text-white/50">Validés</p>
+                  <p className="text-[10px] text-[#777680]">Validés</p>
                 </div>
                 <div>
-                  <p className="font-bold text-red-300 text-md font-mono">
+                  <p className="font-bold text-red-600 text-md font-mono">
                     {alerts.filter(a => a.status === 'rejected').length}
                   </p>
-                  <p className="text-[10px] text-white/50">Ignorés</p>
+                  <p className="text-[10px] text-[#777680]">Ignorés</p>
                 </div>
               </div>
             </div>
 
-            {/* Recent Feeds List */}
-            <div className="bg-[#191e55]/50 border border-white/5 p-5 rounded-3xl space-y-3">
-              <h3 className="font-bold text-sm text-white/80">Flux de Notifications Récents</h3>
+            <div className="bg-white border border-[#e8e8ec] p-5 rounded-3xl space-y-3 shadow-sm">
+              <h3 className="font-bold text-sm text-[#020441]">Flux de notifications récents</h3>
               <div className="space-y-2.5 max-h-50 overflow-y-auto scrollbar-hide">
                 {alerts.map(a => (
-                  <div key={a.id} className="flex justify-between items-center text-xs bg-white/5 p-2.5 rounded-xl border border-white/5">
+                  <div
+                    key={a.id}
+                    className="flex justify-between items-center text-xs bg-[#f8f9fa] p-2.5 rounded-xl border border-[#e8e8ec]"
+                  >
                     <div className="flex items-center gap-2">
-                      <span className={`w-2 h-2 rounded-full ${
-                        a.status === 'validated' || a.status === 'completed'
-                          ? 'bg-emerald-400' 
-                          : a.status === 'rejected' 
-                          ? 'bg-red-400' 
-                          : 'bg-amber-400'
-                      }`} />
-                      <span className="font-semibold truncate max-w-[180px] text-white/90">{a.title}</span>
+                      <span
+                        className={`w-2 h-2 rounded-full ${
+                          a.status === 'validated' || a.status === 'completed'
+                            ? 'bg-emerald-500'
+                            : a.status === 'rejected'
+                            ? 'bg-red-500'
+                            : 'bg-amber-500'
+                        }`}
+                      />
+                      <span className="font-semibold truncate max-w-[180px] text-[#020441]">{a.title}</span>
                     </div>
-                    <span className="text-[10px] text-white/50 font-mono italic">
+                    <span className="text-[10px] text-[#777680] font-mono italic">
                       {a.status === 'validated' ? 'Validé' : a.status === 'rejected' ? 'Ignoré' : 'En attente'}
                     </span>
                   </div>
@@ -578,23 +592,23 @@ export default function DashboardScreen({
           >
             <div className="mb-3">
               <div className="flex items-center gap-2">
-                <h2 className="font-display font-semibold text-2xl text-white">Assistance</h2>
+                <h2 className="font-display font-semibold text-2xl text-[#020441]">Assistance</h2>
                 <span
                   className={`text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
                     supportMode === 'ai'
-                      ? 'bg-sky-500/20 text-sky-300 border border-sky-400/30'
-                      : 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30'
+                      ? 'bg-sky-50 text-sky-700 border border-sky-200'
+                      : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                   }`}
                 >
                   {supportMode === 'ai' ? 'IA' : 'Humain'}
                 </span>
               </div>
-              <p className="text-white/60 text-xs mt-1">
+              <p className="text-[#777680] text-xs mt-1">
                 Réponse instantanée par l&apos;assistant IA, puis un conseiller si besoin.
               </p>
             </div>
 
-            <div className="flex-1 flex flex-col bg-[#191e55]/50 border border-white/5 rounded-3xl overflow-hidden min-h-0">
+            <div className="flex-1 flex flex-col bg-white border border-[#e8e8ec] rounded-3xl overflow-hidden min-h-0 shadow-sm">
               <div className="flex-1 overflow-y-auto p-4 space-y-3 hide-scrollbar">
                 {chatMessages.map(msg => {
                   const isUser = msg.role === 'user';
@@ -609,8 +623,8 @@ export default function DashboardScreen({
                           isUser
                             ? 'bg-[#fe9d31] text-white rounded-br-md'
                             : isHuman
-                            ? 'bg-emerald-500/15 border border-emerald-400/25 text-white rounded-bl-md'
-                            : 'bg-white/10 border border-white/10 text-white/95 rounded-bl-md'
+                            ? 'bg-emerald-50 border border-emerald-200 text-[#020441] rounded-bl-md'
+                            : 'bg-[#f0edf2] border border-[#e8e8ec] text-[#020441] rounded-bl-md'
                         }`}
                       >
                         {!isUser && (
@@ -629,10 +643,10 @@ export default function DashboardScreen({
 
                 {isAssistantTyping && (
                   <div className="flex justify-start">
-                    <div className="bg-white/10 border border-white/10 rounded-2xl rounded-bl-md px-4 py-3 flex gap-1">
-                      <span className="w-1.5 h-1.5 rounded-full bg-white/50 animate-bounce [animation-delay:0ms]" />
-                      <span className="w-1.5 h-1.5 rounded-full bg-white/50 animate-bounce [animation-delay:150ms]" />
-                      <span className="w-1.5 h-1.5 rounded-full bg-white/50 animate-bounce [animation-delay:300ms]" />
+                    <div className="bg-[#f0edf2] border border-[#e8e8ec] rounded-2xl rounded-bl-md px-4 py-3 flex gap-1">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#777680]/50 animate-bounce [animation-delay:0ms]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#777680]/50 animate-bounce [animation-delay:150ms]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#777680]/50 animate-bounce [animation-delay:300ms]" />
                     </div>
                   </div>
                 )}
@@ -646,7 +660,7 @@ export default function DashboardScreen({
                     type="button"
                     onClick={() => requestHumanSupport(true)}
                     disabled={isAssistantTyping}
-                    className="w-full py-2.5 text-[10px] font-bold tracking-wider uppercase rounded-xl border border-emerald-400/30 bg-emerald-500/10 text-emerald-200 hover:bg-emerald-500/20 transition-colors cursor-pointer disabled:opacity-50"
+                    className="w-full py-2.5 text-[10px] font-bold tracking-wider uppercase rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition-colors cursor-pointer disabled:opacity-50"
                   >
                     Parler à un conseiller humain
                   </button>
@@ -655,7 +669,7 @@ export default function DashboardScreen({
 
               <form
                 onSubmit={handleSendChat}
-                className="p-3 pt-2 border-t border-white/10 flex gap-2 bg-[#0d0f36]/40"
+                className="p-3 pt-2 border-t border-[#e8e8ec] flex gap-2 bg-[#f8f9fa]"
               >
                 <input
                   id="input-assistance-message"
@@ -664,7 +678,7 @@ export default function DashboardScreen({
                   onChange={e => setChatInput(e.target.value)}
                   placeholder="Posez votre question…"
                   disabled={isAssistantTyping}
-                  className="flex-1 bg-white/5 border border-white/10 rounded-full px-4 py-2.5 text-xs text-white outline-none focus:border-[#fe9d31] focus:ring-1 focus:ring-[#fe9d31] disabled:opacity-50"
+                  className="flex-1 bg-white border border-[#e8e8ec] rounded-full px-4 py-2.5 text-xs text-[#020441] outline-none focus:border-[#fe9d31] focus:ring-1 focus:ring-[#fe9d31] disabled:opacity-50"
                 />
                 <button
                   id="btn-assistance-send"
@@ -681,20 +695,20 @@ export default function DashboardScreen({
               <a
                 id="btn-assistance-call"
                 href={`tel:${SUPPORT_PHONE}`}
-                className="py-3.5 px-3 bg-white/10 hover:bg-white/15 border border-white/15 rounded-2xl flex flex-col items-center justify-center gap-1 active:scale-95 transition-transform"
+                className="py-3.5 px-3 bg-white hover:bg-zinc-50 border border-[#e8e8ec] rounded-2xl flex flex-col items-center justify-center gap-1 active:scale-95 transition-transform shadow-sm"
               >
                 <span className="material-symbols-outlined text-[#fe9d31] text-xl">call</span>
-                <span className="text-[10px] font-bold text-white uppercase tracking-wide">Nous appeler</span>
-                <span className="text-[9px] text-white/50 text-center leading-tight">{SUPPORT_PHONE_DISPLAY}</span>
+                <span className="text-[10px] font-bold text-[#020441] uppercase tracking-wide">Nous appeler</span>
+                <span className="text-[9px] text-[#777680] text-center leading-tight">{SUPPORT_PHONE_DISPLAY}</span>
               </a>
               <a
                 id="btn-assistance-email"
                 href={`mailto:${SUPPORT_EMAIL}?subject=Assistance%20OT%20Facile`}
-                className="py-3.5 px-3 bg-white/10 hover:bg-white/15 border border-white/15 rounded-2xl flex flex-col items-center justify-center gap-1 active:scale-95 transition-transform"
+                className="py-3.5 px-3 bg-white hover:bg-zinc-50 border border-[#e8e8ec] rounded-2xl flex flex-col items-center justify-center gap-1 active:scale-95 transition-transform shadow-sm"
               >
-                <span className="material-symbols-outlined text-sky-400 text-xl">mail</span>
-                <span className="text-[10px] font-bold text-white uppercase tracking-wide">Nous envoyer un email</span>
-                <span className="text-[9px] text-white/50 text-center leading-tight truncate max-w-full px-1">
+                <span className="material-symbols-outlined text-[#319BC3] text-xl">mail</span>
+                <span className="text-[10px] font-bold text-[#020441] uppercase tracking-wide">Nous envoyer un email</span>
+                <span className="text-[9px] text-[#777680] text-center leading-tight truncate max-w-full px-1">
                   {SUPPORT_EMAIL}
                 </span>
               </a>
@@ -709,7 +723,7 @@ export default function DashboardScreen({
             animate={{ opacity: 1, y: 0 }}
             className="space-y-4"
           >
-            <div className="bg-[#191e55]/60 border border-white/5 p-6 rounded-3xl flex flex-col items-center text-center">
+            <div className="bg-white border border-[#e8e8ec] p-6 rounded-3xl flex flex-col items-center text-center shadow-sm">
               <div className="relative mb-4">
                 <div className="w-24 h-24 rounded-full overflow-hidden border-4 border-[#fe9d31]/50 shadow-lg">
                   <img alt={user.name} className="w-full h-full object-cover" src={user.avatar} />
@@ -731,37 +745,37 @@ export default function DashboardScreen({
                   onChange={handlePhotoChange}
                 />
               </div>
-              <h3 className="font-display font-semibold text-2xl text-white">{user.name}</h3>
-              <p className="text-white/75 text-sm mt-1">{user.role}</p>
-              <p className="text-white/45 text-[11px] mt-2">{user.organisation}</p>
-              <p className="text-white/40 text-[11px] mt-1">{user.email}</p>
+              <h3 className="font-display font-semibold text-2xl text-[#020441]">{user.name}</h3>
+              <p className="text-[#46464f] text-sm mt-1">{user.role}</p>
+              <p className="text-[#777680] text-[11px] mt-2">{user.organisation}</p>
+              <p className="text-[#777680] text-[11px] mt-1">{user.email}</p>
             </div>
 
-            <div className="bg-[#191e55]/30 border border-white/5 rounded-3xl p-2 text-left text-sm">
+            <div className="bg-white border border-[#e8e8ec] rounded-3xl p-2 text-left text-sm shadow-sm">
               <button
                 id="btn-profile-change-photo-row"
                 type="button"
                 onClick={() => photoInputRef.current?.click()}
-                className="w-full text-left p-3.5 hover:bg-white/5 rounded-xl flex items-center justify-between transition-colors cursor-pointer"
+                className="w-full text-left p-3.5 hover:bg-[#f8f9fa] rounded-xl flex items-center justify-between transition-colors cursor-pointer"
               >
-                <span className="flex items-center gap-3 text-white/90">
+                <span className="flex items-center gap-3 text-[#020441]">
                   <span className="material-symbols-outlined text-[#fe9d31]">account_circle</span>
                   Changer ma photo de profil
                 </span>
-                <span className="material-symbols-outlined text-white/35">chevron_right</span>
+                <span className="material-symbols-outlined text-[#c7c5d1]">chevron_right</span>
               </button>
 
               <button
                 id="btn-profile-change-password"
                 type="button"
                 onClick={() => setShowPasswordForm(v => !v)}
-                className="w-full text-left p-3.5 hover:bg-white/5 rounded-xl flex items-center justify-between transition-colors cursor-pointer border-t border-white/5"
+                className="w-full text-left p-3.5 hover:bg-[#f8f9fa] rounded-xl flex items-center justify-between transition-colors cursor-pointer border-t border-[#e8e8ec]"
               >
-                <span className="flex items-center gap-3 text-white/90">
+                <span className="flex items-center gap-3 text-[#020441]">
                   <span className="material-symbols-outlined text-[#fe9d31]">lock</span>
                   Modifier mon mot de passe
                 </span>
-                <span className="material-symbols-outlined text-white/35">
+                <span className="material-symbols-outlined text-[#c7c5d1]">
                   {showPasswordForm ? 'expand_less' : 'chevron_right'}
                 </span>
               </button>
@@ -773,7 +787,7 @@ export default function DashboardScreen({
                     animate={{ height: 'auto', opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
                     onSubmit={handlePasswordSubmit}
-                    className="overflow-hidden border-t border-white/5 px-3 pb-3 pt-2 space-y-2"
+                    className="overflow-hidden border-t border-[#e8e8ec] px-3 pb-3 pt-2 space-y-2"
                   >
                     <input
                       id="input-new-password"
@@ -781,7 +795,7 @@ export default function DashboardScreen({
                       value={newPassword}
                       onChange={e => setNewPassword(e.target.value)}
                       placeholder="Nouveau mot de passe"
-                      className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white outline-none focus:border-[#fe9d31] focus:ring-1 focus:ring-[#fe9d31]"
+                      className="w-full bg-[#f8f9fa] border border-[#e8e8ec] rounded-xl px-4 py-2.5 text-xs text-[#020441] outline-none focus:border-[#fe9d31] focus:ring-1 focus:ring-[#fe9d31]"
                     />
                     <input
                       id="input-confirm-password"
@@ -789,7 +803,7 @@ export default function DashboardScreen({
                       value={confirmPassword}
                       onChange={e => setConfirmPassword(e.target.value)}
                       placeholder="Confirmer le mot de passe"
-                      className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white outline-none focus:border-[#fe9d31] focus:ring-1 focus:ring-[#fe9d31]"
+                      className="w-full bg-[#f8f9fa] border border-[#e8e8ec] rounded-xl px-4 py-2.5 text-xs text-[#020441] outline-none focus:border-[#fe9d31] focus:ring-1 focus:ring-[#fe9d31]"
                     />
                     <button
                       id="btn-password-save"
@@ -803,33 +817,33 @@ export default function DashboardScreen({
               </AnimatePresence>
             </div>
 
-            <div className="bg-[#191e55]/20 border border-white/5 rounded-3xl p-4 text-left space-y-1 text-xs">
-              <h4 className="font-bold text-white/40 px-2 uppercase text-[10px] tracking-widest mb-2">
+            <div className="bg-white border border-[#e8e8ec] rounded-3xl p-4 text-left space-y-1 text-xs shadow-sm">
+              <h4 className="font-bold text-[#777680] px-2 uppercase text-[10px] tracking-widest mb-2">
                 Mode démo
               </h4>
               <button
                 id="btn-profile-reinit-data"
                 type="button"
                 onClick={resetDemands}
-                className="w-full text-left p-3 hover:bg-white/5 rounded-xl flex items-center justify-between transition-colors cursor-pointer text-white/80"
+                className="w-full text-left p-3 hover:bg-[#f8f9fa] rounded-xl flex items-center justify-between transition-colors cursor-pointer text-[#46464f]"
               >
                 <span className="flex items-center gap-2.5">
-                  <span className="material-symbols-outlined text-amber-400/80">restart_alt</span>
+                  <span className="material-symbols-outlined text-amber-600">restart_alt</span>
                   Réinitialiser les alertes
                 </span>
-                <span className="material-symbols-outlined text-white/30">chevron_right</span>
+                <span className="material-symbols-outlined text-[#c7c5d1]">chevron_right</span>
               </button>
               <button
                 id="btn-profile-simule-alert"
                 type="button"
                 onClick={addSimulatedAlert}
-                className="w-full text-left p-3 hover:bg-white/5 rounded-xl flex items-center justify-between transition-colors cursor-pointer text-white/80"
+                className="w-full text-left p-3 hover:bg-[#f8f9fa] rounded-xl flex items-center justify-between transition-colors cursor-pointer text-[#46464f]"
               >
                 <span className="flex items-center gap-2.5">
-                  <span className="material-symbols-outlined text-sky-400/80">add</span>
+                  <span className="material-symbols-outlined text-sky-600">add</span>
                   Simuler une nouvelle alerte
                 </span>
-                <span className="material-symbols-outlined text-white/30">chevron_right</span>
+                <span className="material-symbols-outlined text-[#c7c5d1]">chevron_right</span>
               </button>
             </div>
 
@@ -837,7 +851,7 @@ export default function DashboardScreen({
               id="btn-profile-logout"
               type="button"
               onClick={onLogout}
-              className="w-full py-4 border border-red-500/20 hover:border-red-500/40 text-red-300 font-bold text-xs rounded-2xl active:scale-95 transition-all cursor-pointer text-center bg-red-500/5"
+              className="w-full py-4 border border-red-200 hover:border-red-300 text-red-600 font-bold text-xs rounded-2xl active:scale-95 transition-all cursor-pointer text-center bg-red-50"
             >
               Se déconnecter
             </button>
@@ -847,14 +861,22 @@ export default function DashboardScreen({
       </main>
 
       {/* Styled Fixed Bottom Navigation Bar (Matching design in index_2.png) */}
-      <nav className="fixed bottom-0 left-0 right-0 bg-[#070821] border-t border-white/10 px-5 py-3 flex justify-between items-center z-40 max-w-lg mx-auto">
-        
-        {/* Tab 1: Tableau de bord */}
+      <nav
+        className={`fixed bottom-0 left-0 right-0 border-t px-5 py-3 flex justify-between items-center z-40 max-w-lg mx-auto transition-colors duration-300 ${
+          isLightTab ? 'bg-white border-[#e8e8ec]' : 'bg-[#070821] border-white/10'
+        }`}
+      >
         <button
           id="tab-nav-dashboard"
           onClick={() => setActiveTab('dashboard')}
           className={`flex flex-col items-center justify-center gap-1 flex-1 cursor-pointer transition-colors max-w-20 ${
-            activeTab === 'dashboard' ? 'text-white' : 'text-white/40 hover:text-white/70'
+            activeTab === 'dashboard'
+              ? isLightTab
+                ? 'text-[#020441]'
+                : 'text-white'
+              : isLightTab
+              ? 'text-[#777680] hover:text-[#020441]'
+              : 'text-white/40 hover:text-white/70'
           }`}
         >
           <span className="material-symbols-outlined text-lg">style</span>
@@ -876,31 +898,45 @@ export default function DashboardScreen({
               <span className="text-[9px] font-sans">Mises à jour</span>
             </div>
           ) : (
-            <div className="flex flex-col items-center justify-center gap-1 text-white/40 hover:text-white/70">
+            <div
+              className={`flex flex-col items-center justify-center gap-1 ${
+                isLightTab ? 'text-[#777680] hover:text-[#020441]' : 'text-white/40 hover:text-white/70'
+              }`}
+            >
               <span className="material-symbols-outlined text-lg">sync_alt</span>
               <span className="text-[10px] font-sans">Mises à jour</span>
             </div>
           )}
         </button>
 
-        {/* Tab 3: Assistance */}
         <button
           id="tab-nav-contact"
           onClick={() => setActiveTab('contact')}
           className={`flex flex-col items-center justify-center gap-1 flex-1 cursor-pointer transition-colors max-w-20 ${
-            activeTab === 'contact' ? 'text-white' : 'text-white/40 hover:text-white/70'
+            activeTab === 'contact'
+              ? isLightTab
+                ? 'text-[#020441]'
+                : 'text-white'
+              : isLightTab
+              ? 'text-[#777680] hover:text-[#020441]'
+              : 'text-white/40 hover:text-white/70'
           }`}
         >
           <span className="material-symbols-outlined text-lg">support_agent</span>
           <span className="text-[10px] font-sans">Assistance</span>
         </button>
 
-        {/* Tab 4: Profil */}
         <button
           id="tab-nav-profile"
           onClick={() => setActiveTab('profile')}
           className={`flex flex-col items-center justify-center gap-1 flex-1 cursor-pointer transition-colors max-w-20 ${
-            activeTab === 'profile' ? 'text-white' : 'text-white/40 hover:text-white/70'
+            activeTab === 'profile'
+              ? isLightTab
+                ? 'text-[#020441]'
+                : 'text-white'
+              : isLightTab
+              ? 'text-[#777680] hover:text-[#020441]'
+              : 'text-white/40 hover:text-white/70'
           }`}
         >
           <span className="material-symbols-outlined text-lg">person</span>

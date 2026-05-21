@@ -20,7 +20,7 @@ export const INITIAL_ALERTS: Alert[] = [
   },
   {
     id: 'alert-2',
-    source: 'Site officiel et Facebook',
+    source: 'Facebook et site officiel',
     detectedDate: 'Détecté le 19/05/26',
     category: 'Fermeture exceptionnelle',
     title: 'Installation Exposition Claude Monet',

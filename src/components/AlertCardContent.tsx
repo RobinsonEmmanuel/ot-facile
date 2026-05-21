@@ -72,16 +72,21 @@ export function formatCategoryLabel(category: string): string {
     .replace(/\b\w/g, c => c.toUpperCase());
 }
 
-function SourcePicto({ source }: { source: string }) {
-  const channel = parseSourceChannels(source)[0];
+function SourcePictos({ source }: { source: string }) {
+  const channels = parseSourceChannels(source);
 
   return (
-    <div
-      title={channel.label}
-      aria-label={channel.label}
-      className="w-11 h-11 rounded-full bg-[#191e55]/10 border border-[#191e55]/15 text-[#020441] flex items-center justify-center shrink-0"
-    >
-      {CHANNEL_ICONS[channel.id]}
+    <div className="flex items-center gap-1.5 shrink-0">
+      {channels.map(channel => (
+        <div
+          key={channel.id}
+          title={channel.label}
+          aria-label={channel.label}
+          className="w-11 h-11 rounded-full bg-[#191e55]/10 border border-[#191e55]/15 text-[#020441] flex items-center justify-center"
+        >
+          {CHANNEL_ICONS[channel.id]}
+        </div>
+      ))}
     </div>
   );
 }
@@ -108,7 +113,7 @@ export default function AlertCardContent({
   return (
     <>
       <div className="flex items-center justify-between gap-3 mb-4 pb-3 border-b border-[#191e55]/10">
-        <SourcePicto source={alert.source} />
+        <SourcePictos source={alert.source} />
         <time className="px-3 py-1.5 rounded-xl bg-zinc-100 border border-zinc-200 text-[11px] font-semibold text-[#191e55] tabular-nums shrink-0">
           {detected}
         </time>

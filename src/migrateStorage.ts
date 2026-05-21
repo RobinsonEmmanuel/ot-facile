@@ -51,6 +51,10 @@ export const isOffTopicAlert = (alert: Alert): boolean => {
 
 export function migrateAlerts(alerts: Alert[]): Alert[] {
   return alerts.filter(a => !isOffTopicAlert(a)).map(alert => {
+    if (alert.id === 'alert-2' && alert.source !== 'Facebook et site officiel') {
+      alert = { ...alert, source: 'Facebook et site officiel' };
+    }
+
     if (!alert.images.some(isLegacyImage)) return alert;
 
     const template = INITIAL_ALERTS.find(a => a.id === alert.id);

@@ -1,6 +1,7 @@
 /** Photos réelles — Le Havre, MuMa, profil */
 export const PHOTOS = {
   otFacileLogo: '/logo-ot-facile.png',
+  otFacileLogoDark: '/logo-ot-facile-dark.png',
   profile: '/photos/manu-profile.jpg',
   leHavrePort: '/photos/le-havre-port.jpg',
   mumaGalerie: '/photos/muma-galerie.jpg',
